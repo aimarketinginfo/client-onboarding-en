@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Client Setup Guide: AiMarketing</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Manrope', sans-serif;
+            scroll-behavior: smooth;
+            background: linear-gradient(-45deg, #1a2a3a, #2c3e50, #1a1a1a, #121212);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            color: #e5e7eb;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .font-serif { font-family: 'Playfair Display', serif; }
+
+        .step-card, .note-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .step-card:hover, .note-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2), 0 8px 10px -6px rgba(0, 0, 0, 0.2);
+        }
+        .step-number {
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+        }
+        .info-request {
+            background-color: rgba(219, 234, 254, 0.9);
+            border-left: 4px solid #60a5fa;
+            color: #1f2937;
+        }
+        .payment-terms {
+            background-color: rgba(209, 250, 229, 0.9);
+            border-left: 4px solid #10b981;
+            color: #1f2937;
+        }
+        .security-guidance-note {
+            background-color: rgba(254, 249, 231, 0.9);
+            border-left: 4px solid #facc15;
+            color: #1f2937;
+        }
+        
+        /* Modal Styles */
+        .modal-overlay { display: none; position: fixed; z-index: 100; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.6); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); animation: fadeIn 0.3s ease-out; }
+        .modal-content { background-color: #fefefe; color: #1f2937; margin: 10% auto; padding: 2rem; border: 1px solid #888; width: 90%; max-width: 600px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.3); animation: slideIn 0.3s ease-out; }
+        .modal-close { color: #aaa; float: right; font-size: 28px; font-weight: bold; transition: color 0.3s; }
+        .modal-close:hover, .modal-close:focus { color: black; text-decoration: none; cursor: pointer; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideIn { from { transform: translateY(-50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        /* Button Styles */
+        .premium-button { background-image: linear-gradient(135deg, #667eea 0%, #764ba2 100%); transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); }
+        .premium-button:hover { transform: translateY(-2px) scale(1.05); box-shadow: 0 6px 20px rgba(118, 75, 162, 0.4); }
+        
+        /* Text Styles */
+        .gradient-text-title { background: linear-gradient(120deg, #a1c4fd 0%, #c2e9fb 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; text-fill-color: transparent; }
+    </style>
+</head>
+<body class="text-gray-200">
+
+    <header class="bg-black bg-opacity-30 backdrop-blur-sm text-white w-full z-50 shadow-lg">
+        <div class="container mx-auto max-w-6xl px-6 py-4">
+            <nav class="flex justify-between items-center">
+                <div class="flex items-center space-x-6">
+                    <img src="https://i.postimg.cc/qMr7F1cJ/Bebas-Neue-Cyrillic-1.png" alt="AiMarketing Logo" class="h-40">
+                    <span class="font-serif text-4xl font-bold hidden sm:block">Ai.MArketing</span>
+                </div>
+                <button id="openSecurityModal" class="premium-button flex items-center gap-3 px-5 py-3 text-white font-semibold rounded-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+                    <span class="hidden md:block">About Security</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container mx-auto max-w-4xl px-4 py-12 md:py-20">
+
+        <header class="text-center mb-12">
+            <h1 class="gradient-text-title text-4xl md:text-5xl font-extrabold mb-4">New Client Setup Guide</h1>
+            <p class="text-lg text-gray-300 max-w-3xl mx-auto">We value your time, so we suggest the most effective path to get started.</p>
+        </header>
+        
+        <div class="space-y-8">
+            
+            <div class="note-card p-6 md:p-8 rounded-xl shadow-lg text-gray-800 bg-gray-100">
+                <h2 class="text-2xl font-bold mb-3">Why We Suggest This Path</h2>
+                <p>To conduct a full technical audit and setup, we need access to check the existence and proper configuration of your advertising tools (Ad Account, Pixel, Catalog). Often, new (and existing) projects have configuration errors, or some crucial assets are missing.</p>
+                <p class="mt-2">We propose the most effective path: <strong class="text-gray-900">we will conduct an audit, create any missing tools, and perform a full setup.</strong> This requires temporary Admin access. This guide describes the simple and secure process.</p>
+            </div>
+
+            <!-- Step 1: Access -->
+            <div class="info-request note-card p-6 md:p-8 rounded-xl shadow-lg">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4 flex items-center">
+                    <span class="step-number mr-4 bg-blue-500 text-white text-2xl font-bold rounded-full flex items-center justify-center">1</span>
+                    Temporary Admin Access
+                </h2>
+                <p class="text-gray-700 mb-4">Please grant us temporary Admin access. This will allow us to conduct the audit and, if necessary, create and configure all advertising tools on your behalf.</p>
+                
+                <div class="bg-white p-4 rounded-lg mt-4 text-gray-800">
+                    <h4 class="font-bold text-lg mb-2">How to do it:</h4>
+                    <ol class="list-decimal list-inside space-y-2">
+                        <li>Go to your company Settings: <a href="https://business.facebook.com/settings" target="_blank" class="text-indigo-600 font-semibold hover:underline">business.facebook.com/settings</a>.</li>
+                        <li>In the left menu, under <strong class="text-gray-900">"Users,"</strong> select <strong class="text-gray-900">"People."</strong></li>
+                        <li>Click the blue <strong class="text-gray-900">"Add people"</strong> button.</li>
+                        <li>In the email field, enter our email: <strong class="text-indigo-700">info@aimarketing-pro.com</strong></li>
+                        <li>On the next step, enable the <strong class="text-red-600">"Full control" (or "Admin access")</strong> toggle.</li>
+                        <li>Click "Send invitation."</li>
+                    </ol>
+                </div>
+            </div>
+
+             <div class="security-guidance-note note-card p-6 md:p-8 rounded-xl shadow-lg">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4 flex items-center">
+                    <span class="step-number mr-4 bg-yellow-400 text-gray-900 text-2xl font-bold rounded-full flex items-center justify-center">2</span>
+                    Important Security Points
+                </h2>
+                <div class="bg-white p-4 rounded-lg text-gray-800">
+                    <h4 class="font-bold text-lg mb-2">Exception for Instagram: One-Time Technical Connection</h4>
+                     <p class="mb-3">Our main principle is that <strong class="text-gray-900">we never ask for passwords for ongoing work</strong>. However, due to Meta's technical quirks, the initial connection of an Instagram account to the Business Suite sometimes requires a direct login. This is the only exception, and we handle it with the utmost responsibility.</p>
+                     <p class="mb-3">This is necessary to perform a one-time technical action—confirming the link—which cannot be done otherwise.</p>
+                    <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 mt-2">
+                        <p class="font-bold">Our Security Protocol:</p>
+                        <ol class="list-decimal list-inside mt-2 space-y-1">
+                            <li>You provide us with the login and a temporary password for Instagram.</li>
+                            <li>We perform the technical connection (this takes 5-10 minutes).</li>
+                            <li>We immediately notify you upon completion.</li>
+                            <li>You <strong class="text-red-600">immediately change the password</strong> back to your permanent one.</li>
+                        </ol>
+                        <p class="mt-2 text-sm">We do not store your passwords and only use them for this single action to save you time and ensure correct setup.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Terms -->
+            <div class="payment-terms note-card p-6 md:p-8 rounded-xl shadow-lg">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4 flex items-center">
+                     <span class="step-number mr-4 bg-emerald-500 text-white text-2xl font-bold rounded-full flex items-center justify-center">3</span>
+                    Financial Terms
+                </h2>
+                <div class="bg-white p-4 rounded-lg mt-4 text-gray-800 space-y-4">
+                    <div>
+                        <h4 class="font-bold text-lg">Introductory First Month: Setup & Strategy</h4>
+                        <p>We are confident in the quality of our work, so we offer special terms to start our partnership. The first month is dedicated to a full technical audit, setting up all advertising assets, and developing a foundational strategy.</p>
+                        <p class="text-2xl font-bold text-gray-900 my-2">First month's fee: $600</p>
+                        <p>Standard payment options apply: 50% upfront to begin work and 50% upon completion of the first month, or a 100% upfront payment.</p>
+                    </div>
+                    <div class="border-t border-gray-200 pt-4">
+                        <h4 class="font-bold text-lg">Ongoing Collaboration (from the second month)</h4>
+                        <p>The first month is our foundation. We will complete the full setup and launch the initial campaigns to gather data and see the initial momentum. A robust advertising system, like any serious business process, takes time to build up.</p>
+                        <p class="mt-2">At the end of the first month, based on the results, we will prepare a personalized plan for our continued work with several collaboration options. Our goal is to find the optimal solution that aligns with your goals and budget, allowing us to take over all operational work so you can focus more on growing your project.</p>
+                    </div>
+                    <div class="border-t border-gray-200 pt-4">
+                        <h4 class="font-bold text-lg">Advertising Budget</h4>
+                        <p>It's important to distinguish between our service fee and the advertising budget. The ad budget is the money you pay directly to Meta (Facebook/Instagram) for showing your ads.</p>
+                        <ul class="list-disc list-inside text-gray-700 mt-2 space-y-1">
+                            <li>You <strong class="text-gray-900">personally</strong> link your credit card to your Meta ad account.</li>
+                            <li>We <strong class="text-gray-900">do not have access</strong> to your payment information.</li>
+                            <li>We manage the budget spending within the limits we agree upon, but all charges are made directly between you and Meta.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-card p-6 md:p-8 rounded-xl shadow-lg text-gray-800">
+                 <h2 class="text-3xl font-bold mb-4 flex items-center">
+                    What Happens Next?
+                </h2>
+                <div class="space-y-4">
+                    <div>
+                        <h3 class="text-xl font-bold flex items-center"><span class="text-2xl mr-3">✅</span> We'll Set Everything Up</h3>
+                        <p class="ml-9">Once we have access, we'll conduct an audit and create/configure the Ad Account, website Pixel, and product/service Catalog.</p>
+                    </div>
+                     <div>
+                        <h3 class="text-xl font-bold flex items-center"><span class="text-2xl mr-3">🛡️</span> We'll Ensure Security</h3>
+                        <p class="ml-9">Immediately after setup, we will <strong class="text-red-600">remove our temporary access</strong> and switch to the standard, secure "Partner" mode for our ongoing work.</p>
+                    </div>
+                     <div>
+                        <h3 class="text-xl font-bold flex items-center"><span class="text-2xl mr-3">🚀</span> We'll Get to Work</h3>
+                        <p class="ml-9">As soon as everything is ready, we will notify you and begin developing and launching your ad campaigns.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <footer class="text-center mt-16 text-gray-400">
+            <p>&copy; 2024. Secure onboarding tool by AiMarketing.</p>
+        </footer>
+
+    </main>
+
+    <div id="securityModal" class="modal-overlay">
+        <div class="modal-content">
+            <span id="closeSecurityModal" class="modal-close">&times;</span>
+            <h2 class="text-2xl font-bold mb-4">Your Security is Our Priority</h2>
+             <div class="space-y-4 text-gray-600">
+                <p>We suggest this streamlined method to save you as much time as possible. At the same time, security remains our top priority.</p>
+                <div>
+                    <h3 class="font-bold text-lg text-gray-800">✓ Temporary Access</h3>
+                    <p>We only need admin access during the initial setup phase. We are committed to removing it immediately after all necessary assets are created.</p>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg text-gray-800">✓ Switch to Secure Mode</h3>
+                    <p>Our ongoing work will be conducted exclusively through the secure "Partner" protocol, which grants us no rights other than managing advertising and does not affect your personal data.</p>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg text-gray-800">✓ You Retain Full Control</h3>
+                    <p>You always remain the sole owner of your Business Manager and all created assets. You can review or revoke any access at any time.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const modal = document.getElementById('securityModal');
+            const openBtn = document.getElementById('openSecurityModal');
+            const closeBtn = document.getElementById('closeSecurityModal');
+
+            const openModal = () => modal.style.display = 'block';
+            const closeModal = () => modal.style.display = 'none';
+
+            openBtn.addEventListener('click', openModal);
+            closeBtn.addEventListener('click', closeModal);
+            
+            window.addEventListener('click', function(event) {
+                if (event.target == modal) {
+                    closeModal();
+                }
+            });
+            
+            window.addEventListener('keydown', function(event) {
+                if (event.key === 'Escape' && modal.style.display === 'block') {
+                    closeModal();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
